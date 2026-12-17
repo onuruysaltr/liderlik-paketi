@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Materyaller — İndir, Yerleştirme Metni, Kaynaklar | Liderlik Paketi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--konecta:#2800C8;--navy:#0F0F72;--ink:#151515;--muted:#5c6070;--line:#e0e4ef;
+    --bg:#f6f7fb;--card:#fff;--faint:#eef0f6;
+    --oku:#2800C8;--oku-bg:#ecebff;--uye:#0d6f79;--uye-bg:#e2f4f4;--takip:#7a4ec0;--takip-bg:#f0eaff;--izle:#8a5a00;--izle-bg:#fbf0d8}
+  @media (prefers-color-scheme:dark){:root{--ink:#eceef6;--muted:#9297ac;--line:#282c3d;--bg:#0d0e14;--card:#161824;--faint:#1c1f2e;
+    --konecta:#8b93ff;--navy:#b3b9ff;--oku:#a6abff;--oku-bg:#1e1d3a;--uye:#5fc7cf;--uye-bg:#0e2a2c;--takip:#b3a6ff;--takip-bg:#211d40;--izle:#e0b25a;--izle-bg:#2a2109}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;
+    font-family:"Poppins",-apple-system,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+  header.top{background:linear-gradient(160deg,var(--navy),var(--konecta));color:#fff;padding:34px 0 28px}
+  header.top .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.85;margin:0 0 8px}
+  header.top h1{margin:0;font-size:27px;font-weight:800;letter-spacing:-.02em}
+  header.top p{margin:10px 0 0;font-size:14.5px;opacity:.92;max-width:64ch}
+  .lang{float:right;font-size:12.5px;font-weight:700;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:5px 11px}
+  .lang:hover{background:rgba(255,255,255,.15)}
+  .zipbtn{display:inline-flex;align-items:center;gap:9px;margin-top:18px;background:#fff;color:var(--konecta);
+    font-weight:700;font-size:14.5px;text-decoration:none;border-radius:10px;padding:11px 18px}
+  .tip{background:var(--faint);border:1px solid var(--line);border-radius:11px;padding:12px 15px;margin:18px 0;font-size:13px;color:var(--muted)}
+  .tip b{color:var(--ink)}
+  .lvl{margin:26px 0 10px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--konecta);border-bottom:1px solid var(--line);padding-bottom:6px}
+  .mod{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin-bottom:12px}
+  .mh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+  .mid{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#fff;background:var(--navy);border-radius:7px;padding:4px 8px}
+  .mt{font-weight:700;font-size:15.5px;flex:1 1 auto;min-width:0}
+  .act{flex:0 0 auto;display:flex;gap:7px}
+  .a{font-size:12.5px;font-weight:600;text-decoration:none;border-radius:7px;padding:6px 11px;white-space:nowrap}
+  .a.view{color:var(--konecta);background:var(--faint);border:1px solid var(--line)}
+  .a.pdf{color:#fff;background:var(--konecta)}
+  .a:hover{opacity:.9}
+  .place{background:var(--faint);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .place .lab{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .place .lab .t{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--konecta)}
+  .copybtn{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--konecta);background:var(--card);
+    border:1px solid var(--line);border-radius:7px;padding:4px 10px;cursor:pointer}
+  .copybtn:hover{border-color:var(--konecta)}
+  .ptext{margin:0;font-size:13.5px;color:var(--ink);line-height:1.6}
+  .res{list-style:none;margin:10px 0 0;padding:0}
+  .res li{display:flex;gap:8px;align-items:baseline;font-size:12.5px;margin:5px 0;flex-wrap:wrap}
+  .badge{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:5px;padding:2px 6px}
+  .b-oku{color:var(--oku);background:var(--oku-bg)} .b-uye{color:var(--uye);background:var(--uye-bg)}
+  .b-takip{color:var(--takip);background:var(--takip-bg)} .b-izle{color:var(--izle);background:var(--izle-bg)}
+  .res a{color:var(--konecta);font-weight:600;text-decoration:none;word-break:break-word}
+  .res a:hover{text-decoration:underline}
+  .res .f{color:var(--muted)}
+  footer{color:var(--muted);font-size:12.5px;padding:22px 0 40px;margin-top:24px;border-top:1px solid var(--line)}
+  a{color:var(--konecta)}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;
+    padding:10px 18px;border-radius:8px;font-size:13px;opacity:0;transition:.2s;pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="lang" href="en/indir.html">English ↗</a>
+  <p class="eyebrow">Liderlik Paketi · Araç Kutusu</p>
+  <h1>Materyaller</h1>
+  <p>Her modülün dokümanı için: tek tıkla <b>PDF</b>, katılımcıya yapıştırılacak <b>hazır davet metni</b> ve <b>güvenilir kaynak linkleri</b> — hepsi tek yerde.</p>
+  <a class="zipbtn" href="liderlik-materyalleri.zip">⤓ Tümünü indir (ZIP · 21 doküman)</a>
+</div></header>
+
+<div class="wrap">
+  <div class="tip"><b>Nasıl kullanılır:</b> <b>Görüntüle</b> = dokümanı aç. <b>PDF</b> = dosya doğrudan bilgisayarına iner (İndirilenler klasörü). Rise'da modüle bir <b>Button</b> koy → linki PDF olsun; <b>"Kopyala"</b> ile aşağıdaki davet metnini alıp butonun yanına, kaynak linklerini de altına yapıştır.</div>
+
+  <div class="lvl">Seviye 1 — Kendini Yönet</div>
+
+  <div class="mod"><div class="mh"><span class="mid">M1</span><span class="mt">Growth Mindset</span>
+    <span class="act"><a class="a view" href="m01-growth-mindset.html">Görüntüle</a><a class="a pdf" href="m01-growth-mindset.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde işlediğimiz gelişim zihniyeti konusuyla ilgili hazırladığımız bu Dil Kartı'nı ve çalışma kâğıdını indirip yazdırabilirsin; tetikleyici bir anda dilini değiştirmek ve seni sabit zihniyete iten anları önceden fark etmek için kullan. Bu alanda kendini beslemeye devam etmek istersen James Clear'ın haftalık "3-2-1" bültenine üye olabilir, Carol Dweck'in TED konuşmasını (Türkçe altyazılı) izleyebilirsin. "Sadece çaba göstermek yeter" tuzağına düşmemek için Dweck'in HBR yazısını okumanı öneririz.</p></div>
+    <ul class="res">
+      <li><span class="badge b-uye">Üye ol</span><a href="https://jamesclear.com/3-2-1" target="_blank" rel="noopener">James Clear · 3-2-1 bülteni</a></li>
+      <li><span class="badge b-izle">İzle</span><a href="https://www.ted.com/talks/carol_dweck_the_power_of_believing_that_you_can_improve?language=tr" target="_blank" rel="noopener">Carol Dweck · TED</a></li>
+      <li><span class="badge b-oku">Oku</span><a href="https://hbr.org/2016/01/what-having-a-growth-mindset-actually-means" target="_blank" rel="noopener">HBR · Growth mindset gerçekte ne demek</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M2</span><span class="mt">Duygusal Zekâ ile Liderlik</span>
+    <span class="act"><a class="a view" href="m02-duygusal-zeka.html">Görüntüle</a><a class="a pdf" href="m02-duygusal-zeka.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde konuştuğumuz duyguları fark etme ve yönetme becerisiyle ilgili hazırladığımız Duraklat–Adlandır–Seç kartını ve bir haftalık tetikleyici günlüğünü indirip kullanabilirsin; tepki vermeden önce durmak ve kendi örüntülerini görmek için birebir işine yarar. Bu konuda derinleşmek istersen Brené Brown'ın podcast'lerini ve Daniel Goleman'ı takip edebilirsin. Duygusal zekânın liderlik performansındaki yerini görmek için Goleman'ın klasik HBR yazısı "What Makes a Leader?"ı okumanı tavsiye ederiz.</p></div>
+    <ul class="res">
+      <li><span class="badge b-takip">Takip et</span><a href="https://brenebrown.com/podcasts/" target="_blank" rel="noopener">Brené Brown · Podcast'ler</a></li>
+      <li><span class="badge b-takip">Takip et</span><a href="https://www.danielgoleman.info/" target="_blank" rel="noopener">Daniel Goleman</a></li>
+      <li><span class="badge b-oku">Oku</span><a href="https://hbr.org/2004/01/what-makes-a-leader" target="_blank" rel="noopener">HBR · What Makes a Leader?</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M3</span><span class="mt">Enerji ve Öncelik Yönetimi</span>
+    <span class="act"><a class="a view" href="m03-eisenhower.html">Görüntüle</a><a class="a pdf" href="m03-eisenhower.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde işlediğimiz enerji ve öncelik yönetimiyle ilgili hazırladığımız Eisenhower Matrisi ve Haftalık Enerji Haritası formlarını indirip yazdırabilirsin; işlerini önceliklendirip en önemli işi en yüksek enerjine yerleştirmek için doldur. Yöntemi daha iyi kavramak için Todoist'in ücretsiz Eisenhower rehberine ve enerji yönetimi tezinin kaynağı olan HBR yazısı "Manage Your Energy, Not Your Time"a bakabilirsin. Odak ve karar verme üzerine düzenli beslenmek istersen Farnam Street'in "Brain Food" bültenine üye olabilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Oku</span><a href="https://todoist.com/productivity-methods/eisenhower-matrix" target="_blank" rel="noopener">Todoist · Eisenhower Matrisi</a></li>
+      <li><span class="badge b-oku">Oku</span><a href="https://hbr.org/2007/10/manage-your-energy-not-your-time" target="_blank" rel="noopener">HBR · Manage Your Energy, Not Your Time</a></li>
+      <li><span class="badge b-uye">Üye ol</span><a href="https://fs.blog/newsletter/" target="_blank" rel="noopener">Farnam Street · Brain Food</a></li>
+    </ul>
+  </div>
+
+  <div class="lvl">Seviye 2 — Ekibini Yönet</div>
+
+  <div class="mod"><div class="mh"><span class="mid">M4</span><span class="mt">Durumsal Liderlik</span>
+    <span class="act"><a class="a view" href="m04-durumsal-liderlik.html">Görüntüle</a><a class="a pdf" href="m04-durumsal-liderlik.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde ele aldığımız durumsal liderlikle ilgili hazırladığımız PUSULA Teşhis Kartı'nı ve Ekip Stil Haritası'nı indirip kullanabilirsin; her ekip üyesine, o işteki durumuna göre doğru stili seçmek için doldur. Modeli tazelemek istersen MindTools'un durumsal liderlik özetine bakabilir, yaklaşımın kaynağı Ken Blanchard'ı (SLII) takip edebilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Oku</span><a href="https://www.mindtools.com/a3drgxj/the-situational-leadership-model" target="_blank" rel="noopener">MindTools · Durumsal Liderlik</a></li>
+      <li><span class="badge b-takip">Takip et</span><a href="https://www.kenblanchard.com/" target="_blank" rel="noopener">Ken Blanchard · SLII</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M5</span><span class="mt">Psikolojik Güvenlik</span>
+    <span class="act"><a class="a view" href="m05-psikolojik-guvenlik.html">Görüntüle</a><a class="a pdf" href="m05-psikolojik-guvenlik.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde konuştuğumuz psikolojik güvenlikle ilgili hazırladığımız Güvenli Soru Başlatıcıları kartını ve ekibine anonim uygulayabileceğin Nabız Şablonu'nu indirip kullanabilirsin. Konunun kanıtına bakmak istersen Google re:Work'ün ücretsiz "Team effectiveness" rehberini okuyabilir, alanın kurucusu Amy Edmondson'ı takip edebilir, modülün TED'i olan Edmondson konuşmasını izleyebilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Oku</span><a href="https://rework.withgoogle.com/guides/understanding-team-effectiveness/" target="_blank" rel="noopener">Google re:Work · Team effectiveness</a></li>
+      <li><span class="badge b-takip">Takip et</span><a href="https://amycedmondson.com/resources/" target="_blank" rel="noopener">Amy Edmondson · Kaynaklar</a></li>
+      <li><span class="badge b-izle">İzle</span><a href="https://www.ted.com/talks/amy_edmondson_how_to_turn_a_group_of_strangers_into_a_team?language=tr" target="_blank" rel="noopener">Edmondson · TED</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M6</span><span class="mt">Etkili Geri Bildirim</span>
+    <span class="act"><a class="a view" href="m06-geri-bildirim.html">Görüntüle</a><a class="a pdf" href="m06-geri-bildirim.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde işlediğimiz etkili geri bildirimle ilgili hazırladığımız SBI Hazırlık Şablonu'nu ve Radical Candor 2×2 kartını indirip kullanabilirsin; zor bir geri bildirimi konuşmadan önce doldurarak hazırlanabilirsin. Bu beceriyi geliştirmek için Radical Candor'ı (podcast ve kısa videolar) takip edebilir, SBI çerçevesini kurumsal kaynağından öğrenmek için CCL'nin yazısını okuyabilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-takip">Takip et</span><a href="https://www.radicalcandor.com/" target="_blank" rel="noopener">Radical Candor</a></li>
+      <li><span class="badge b-oku">Oku</span><a href="https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/" target="_blank" rel="noopener">CCL · SBI modeli</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M7</span><span class="mt">Zor Konuşmalar ve Çatışma</span>
+    <span class="act"><a class="a view" href="m07-zor-konusmalar.html">Görüntüle</a><a class="a pdf" href="m07-zor-konusmalar.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde ele aldığımız zor konuşmalar ve çatışma yönetimiyle ilgili hazırladığımız Zor Konuşma Hazırlık Formu'nu ve De-eskalasyon Cümleleri kartını indirip kullanabilirsin; gergin bir konuşmaya girmeden önce planını kurmak ve tansiyonu düşüren cümleleri hazırda tutmak için yanında bulundur. Konuda derinleşmek istersen Crucial Learning'in blogunu okuyabilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Oku</span><a href="https://cruciallearning.com/blog/" target="_blank" rel="noopener">Crucial Learning · Blog</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M8</span><span class="mt">Koçvari Liderlik (GROW)</span>
+    <span class="act"><a class="a view" href="m08-grow.html">Görüntüle</a><a class="a pdf" href="m08-grow.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde işlediğimiz koçvari liderlik (GROW) ile ilgili hazırladığımız GROW Soru Kartı'nı ve Seans Planlayıcı'yı indirip kullanabilirsin; bir koçluk görüşmesinde tavsiye vermek yerine doğru soruları sormak için başvur. Modeli pekiştirmek için MindTools'un GROW anlatımını, kökenini görmek için de Performance Consultants'ı okuyabilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Oku</span><a href="https://www.mindtools.com/an0fzpz/the-grow-model-of-coaching-and-mentoring" target="_blank" rel="noopener">MindTools · GROW modeli</a></li>
+      <li><span class="badge b-oku">Oku</span><a href="https://www.performanceconsultants.com/grow-model" target="_blank" rel="noopener">Performance Consultants · GROW</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M9</span><span class="mt">Delegasyon ve Yetkilendirme</span>
+    <span class="act"><a class="a view" href="m09-delegasyon.html">Görüntüle</a><a class="a pdf" href="m09-delegasyon.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde konuştuğumuz delegasyon ve yetkilendirmeyle ilgili hazırladığımız Karar & Brief Kontrol Listesi'ni ve 7 Yetki Düzeyi kartını indirip kullanabilirsin; bir işi devretmeden önce eksik bir brief bırakmamak için işaretle. İşi neden farkında olmadan geri devraldığını anlamak için HBR'ın klasik yazısı "Who's Got the Monkey?"i okumanı öneririz.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Oku</span><a href="https://hbr.org/1999/11/management-time-whos-got-the-monkey" target="_blank" rel="noopener">HBR · Who's Got the Monkey?</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M10</span><span class="mt">Motivasyon, Takdir ve Bağlılık</span>
+    <span class="act"><a class="a view" href="m10-motivasyon.html">Görüntüle</a><a class="a pdf" href="m10-motivasyon.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde ele aldığımız motivasyon, takdir ve bağlılıkla ilgili hazırladığımız Anlamlı Takdir kartını ve Haftalık Tanıma Planı'nı indirip kullanabilirsin; takdiri tesadüfe bırakmadan haftana bir ritim koymak için doldur. İçsel motivasyon üzerine beslenmek istersen Dan Pink'in Pinkcast'ini takip edebilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-takip">Takip et</span><a href="https://www.danpink.com/pinkcast/" target="_blank" rel="noopener">Dan Pink · Pinkcast</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M11</span><span class="mt">Ekip İyi Oluşu ve Tükenmişlik</span>
+    <span class="act"><a class="a view" href="m11-iyi-olus.html">Görüntüle</a><a class="a pdf" href="m11-iyi-olus.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde işlediğimiz ekip iyi oluşu ve tükenmişliği önlemeyle ilgili hazırladığımız Erken Uyarı Kontrol Listesi'ni ve Yük Dengeleme çalışma kâğıdını indirip kullanabilirsin; ekibindeki erken işaretleri fark etmek ve koruyucu bir adım planlamak için başvur. Konunun resmî çerçevesi için WHO'nun tükenmişlik tanımına bakabilir, modülün TED'i olan Shawn Achor konuşmasını izleyebilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Oku</span><a href="https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases" target="_blank" rel="noopener">WHO · Tükenmişlik tanımı</a></li>
+      <li><span class="badge b-izle">İzle</span><a href="https://www.ted.com/talks/shawn_achor_the_happy_secret_to_better_work?language=tr" target="_blank" rel="noopener">Shawn Achor · TED</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M12</span><span class="mt">Etkili 1:1 Görüşme</span>
+    <span class="act"><a class="a view" href="m12-birebir.html">Görüntüle</a><a class="a pdf" href="m12-birebir.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde konuştuğumuz etkili 1:1 görüşmelerle ilgili hazırladığımız 1:1 Görüşme Şablonu'nu ve "İlk 3 Gücünü Kullan" kartını indirip kullanabilirsin; her görüşmeye hazırlıklı girmek ve güçlü yönleri konuşmaya taşımak için doldur. Bu alanda derinleşmek istersen Julie Zhuo'yu ("The Making of a Manager") takip edebilir, Radical Candor'ın 1:1 yazılarını okuyabilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-takip">Takip et</span><a href="https://www.juliezhuo.com/" target="_blank" rel="noopener">Julie Zhuo · Making of a Manager</a></li>
+      <li><span class="badge b-oku">Oku</span><a href="https://www.radicalcandor.com/blog/" target="_blank" rel="noopener">Radical Candor · Blog</a></li>
+    </ul>
+  </div>
+
+  <div class="lvl">Seviye 3 — Uzaktaki Ekibini Yönet</div>
+
+  <div class="mod"><div class="mh"><span class="mid">M13</span><span class="mt">Asenkron İletişim</span>
+    <span class="act"><a class="a view" href="m13-asenkron.html">Görüntüle</a><a class="a pdf" href="m13-asenkron.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde ele aldığımız asenkron iletişim ve dokümantasyonla ilgili hazırladığımız Karar Dokümanı Şablonu'nu ve "Toplantıyı Yazıya Çevir" kontrol listesini indirip kullanabilirsin; kararları açık ve kalıcı yazmak için başvur. İlkeleri kaynağından görmek için 37signals'ın ücretsiz "Internal Communication" rehberini okuyabilir, modülün TED'i olan Jason Fried konuşmasını izleyebilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Oku</span><a href="https://37signals.com/how-we-communicate" target="_blank" rel="noopener">37signals · Internal Communication</a></li>
+      <li><span class="badge b-izle">İzle</span><a href="https://www.ted.com/talks/jason_fried_why_work_doesn_t_happen_at_work?language=tr" target="_blank" rel="noopener">Jason Fried · TED</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M14</span><span class="mt">Uzaktan Güven ve Bağlılık</span>
+    <span class="act"><a class="a view" href="m14-uzaktan-guven.html">Görüntüle</a><a class="a pdf" href="m14-uzaktan-guven.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde işlediğimiz uzaktan güven ve bağlılıkla ilgili hazırladığımız Uzaktan Güven Ritüelleri kartını ve Bağ Kurma Kontrol Listesi'ni indirip kullanabilirsin; uzaktaki ekibinle bağı bilinçle tasarlamak için başvur. Kapsamlı bir kaynak istersen GitLab'in ücretsiz "All-Remote" rehberini okuyabilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Oku</span><a href="https://handbook.gitlab.com/handbook/company/culture/all-remote/" target="_blank" rel="noopener">GitLab · All-Remote rehberi</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M15</span><span class="mt">Hibrit Toplantılar & Proximity Bias</span>
+    <span class="act"><a class="a view" href="m15-hibrit.html">Görüntüle</a><a class="a pdf" href="m15-hibrit.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde konuştuğumuz hibrit toplantılar ve proximity bias ile ilgili hazırladığımız Kolaylaştırma Kontrol Listesi'ni ve Öz-kontrol kartını indirip kullanabilirsin; uzaktaki ile odadakine eşit söz hakkı vermek için toplantı öncesi ve sonrası başvur. Konuyu derinleştirmek için HBR'ın hibrit çalışmanın gizli riskleri yazısını okuyabilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Oku</span><a href="https://hbr.org/2022/10/how-to-manage-the-hidden-risks-of-hybrid-work" target="_blank" rel="noopener">HBR · Hibrit çalışmanın gizli riskleri</a></li>
+    </ul>
+  </div>
+
+  <div class="lvl">Seviye 4 — Çağın Liderliği</div>
+
+  <div class="mod"><div class="mh"><span class="mid">M16</span><span class="mt">Veri ile Yönetmek</span>
+    <span class="act"><a class="a view" href="m16-veri.html">Görüntüle</a><a class="a pdf" href="m16-veri.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde ele aldığımız veri ile yönetmeyle ilgili hazırladığımız Ekip Sağlık Metrikleri Panosu'nu ve Metrik Seçim Rehberi'ni indirip kullanabilirsin; kişiyi değil sistemi ölçen anlamlı metrikler kurmak için doldur. Anlamlı hedef ve metrik kurma üzerine John Doerr'in "What Matters" (OKR) kaynaklarına bakabilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Oku</span><a href="https://www.whatmatters.com/" target="_blank" rel="noopener">What Matters · OKR (John Doerr)</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M17</span><span class="mt">AI Okuryazarlığı ve Prompt</span>
+    <span class="act"><a class="a view" href="m17-ai-okuryazarlik.html">Görüntüle</a><a class="a pdf" href="m17-ai-okuryazarlik.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde işlediğimiz AI okuryazarlığı ve prompt temelleriyle ilgili hazırladığımız Prompt İskeleti kartını ve Yönetici AI Senaryoları kontrol listesini indirip kullanabilirsin; daha iyi sonuç veren promptlar yazmak için başvur. Ücretsiz ve açık bir kurs istersen Learn Prompting'e üye olabilir, pratik ipuçları için Google Workspace'in etkili prompt rehberini okuyabilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-uye">Üye ol</span><a href="https://learnprompting.org/" target="_blank" rel="noopener">Learn Prompting</a></li>
+      <li><span class="badge b-oku">Oku</span><a href="https://workspace.google.com/resources/ai/writing-effective-prompts/" target="_blank" rel="noopener">Google Workspace · Etkili prompt rehberi</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M18</span><span class="mt">Günlük Liderlikte AI</span>
+    <span class="act"><a class="a view" href="m18-gunluk-ai.html">Görüntüle</a><a class="a pdf" href="m18-gunluk-ai.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde konuştuğumuz günlük liderlikte AI ile ilgili hazırladığımız AI Kullanım kartını ve "Devret / Devretme" kontrol listesini indirip kullanabilirsin; hangi işi AI'a bırakıp hangisini insanda tuttuğuna karar vermek için başvur. AI'ı yönetimin hizmetinde kullanmaya dair örnekler için HBR'ın üretken AI içeriklerini okuyabilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Oku</span><a href="https://hbr.org/topic/subject/generative-ai" target="_blank" rel="noopener">HBR · Üretken AI (yönetim)</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M19</span><span class="mt">Değişim & AI Adaptasyonu</span>
+    <span class="act"><a class="a view" href="m19-degisim.html">Görüntüle</a><a class="a pdf" href="m19-degisim.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Eğitimde ele aldığımız değişim ve AI adaptasyonuyla ilgili hazırladığımız Değişim İletişim Planı Şablonu'nu ve Ekip AI Konuşma Rehberi'ni indirip kullanabilirsin; değişimi ekibine netçe anlatmak ve kaygıyı merakla karşılamak için doldur. Bu alanda beslenmek istersen Adam Grant'ı (Re:Thinking podcast ve "Granted" bülteni) takip edebilir; değişim çerçeveleri için Kotter'ın 8 adımını ve Prosci'nin ADKAR modelini okuyabilirsin.</p></div>
+    <ul class="res">
+      <li><span class="badge b-takip">Takip et</span><a href="https://adamgrant.net/" target="_blank" rel="noopener">Adam Grant</a></li>
+      <li><span class="badge b-oku">Oku</span><a href="https://www.kotterinc.com/methodology/8-steps/" target="_blank" rel="noopener">Kotter · 8 adımlı değişim</a></li>
+      <li><span class="badge b-oku">Oku</span><a href="https://www.prosci.com/methodology/adkar" target="_blank" rel="noopener">Prosci · ADKAR modeli</a></li>
+    </ul>
+  </div>
+
+  <div class="lvl">Testler & Paket Sonu</div>
+
+  <div class="mod"><div class="mh"><span class="mid">T0·T2</span><span class="mt">Test Sonuç Yorumu & Güçlü Yönler</span>
+    <span class="act"><a class="a view" href="t0t2-sonuc-guclu-yonler.html">Görüntüle</a><a class="a pdf" href="t0t2-sonuc-guclu-yonler.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Testlerinden aldığın sonucu doğru okuman için hazırladığımız "Sonucunu Nasıl Okursun" rehberini ve Güçlü Yönler kartını indirip saklayabilirsin. Unutma: sonucun bir karne değil, hangi modüllere daha çok eğileceğini gösteren bir pusuladır — güçlü yanını sahiplen, gelişim alanına yönel.</p></div>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">★</span><span class="mt">Liderlik Cep Kılavuzu (Master)</span>
+    <span class="act"><a class="a view" href="master-cep-kilavuzu.html">Görüntüle</a><a class="a pdf" href="master-cep-kilavuzu.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Rise'a yapıştır — katılımcı metni</span><button class="copybtn" data-copy>⧉ Kopyala</button></div>
+    <p class="ptext">Yolculuk boyunca öğrendiğin her modülün asıl aracını ve cümlesini tek bir dosyada topladığımız Liderlik Cep Kılavuzu'nu indirip yazdırabilir, masanda tutabilirsin; hızlı bir başvuru olarak zaman zaman göz atman öğrendiklerini pekiştirir.</p></div>
+  </div>
+
+  <footer>Liderlik Paketi · Evrensel içerik · Metinler "sen" dilinde yazıldı (paket standardı). "Siz" istersen tek istekle çeviririm. Bir link kırılırsa söyle, güncellerim.</footer>
+</div>
+
+<div class="toast" id="toast">Kopyalandı ✓</div>
+<script>
+(function(){
+  var toast=document.getElementById("toast");
+  function copy(text,btn){
+    var orig=btn.textContent;
+    function done(ok){ btn.textContent=ok?"Kopyalandı ✓":"Kopyalanamadı"; toast.textContent=ok?"Kopyalandı ✓":"Kopyalanamadı"; toast.classList.add("show");
+      setTimeout(function(){btn.textContent=orig;toast.classList.remove("show");},1500); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);}); }
+    else{ try{var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);done(true);}catch(e){done(false);} }
+  }
+  // her kaynak listesinin üstüne "Kaynakları kopyala" butonu ekle
+  document.querySelectorAll("ul.res").forEach(function(ul){
+    var head=document.createElement("div");
+    head.style.cssText="display:flex;align-items:center;gap:8px;margin:12px 0 2px";
+    var t=document.createElement("span");
+    t.textContent="Daha Derine — kaynak linkleri";
+    t.style.cssText="font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)";
+    var btn=document.createElement("button");
+    btn.className="copybtn"; btn.type="button"; btn.textContent="⧉ Kaynakları kopyala"; btn.style.marginLeft="auto";
+    btn.addEventListener("click",function(){
+      var out="📚 Daha derine — kaynaklar:\n";
+      ul.querySelectorAll("li").forEach(function(li){
+        var badge=li.querySelector(".badge"), a=li.querySelector("a");
+        out+="• "+(a?a.textContent.trim():"")+" ("+(badge?badge.textContent.trim():"")+") — "+(a?a.href:"")+"\n";
+      });
+      copy(out.trim(),btn);
+    });
+    head.appendChild(t); head.appendChild(btn);
+    ul.parentNode.insertBefore(head,ul);
+  });
+  // katılımcı davet metnini kopyala
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("[data-copy]"); if(!b) return;
+    var p=b.closest(".mod").querySelector(".ptext"); if(!p) return;
+    copy(p.innerText.trim(),b);
+  });
+})();
+</script>
+</body>
+</html>

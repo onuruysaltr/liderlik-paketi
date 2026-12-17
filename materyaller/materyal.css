@@ -1,0 +1,118 @@
+/* Liderlik Paketi — ortak materyal stili (tüm dokümanlar buradan beslenir) */
+:root{
+  --konecta:#2800C8; --navy:#0F0F72; --sky:#A6B7FF; --yellow:#F0FA00;
+  --white:#ffffff; --steel:#F2F0EB; --ink:#151515; --muted:#5c6070;
+  --line:#d7dae6; --faint:#eef0f6;
+  --teal:#0d6f79; --grey:#8b90a6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eceef4;font-family:"Poppins",-apple-system,"Segoe UI",system-ui,sans-serif;
+  color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+/* ekran araç çubuğu */
+.bar{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;gap:12px;align-items:center;
+  flex-wrap:wrap;color:var(--muted);font-size:13.5px}
+.bar b{color:var(--ink)}
+.btn{margin-left:auto;background:var(--konecta);color:#fff;border:none;border-radius:8px;
+  padding:9px 16px;font:600 14px "Poppins",sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:#3a12e0}
+
+/* sayfa (A4 tabaka) */
+.sheet{max-width:820px;margin:0 auto 22px;background:var(--white);padding:22px 26px 26px;
+  box-shadow:0 6px 26px rgba(15,15,60,.12);border-radius:6px}
+
+/* başlık bandı */
+.head{display:flex;align-items:flex-start;gap:14px;border-bottom:3px solid var(--konecta);
+  padding-bottom:14px;margin-bottom:16px}
+.head .mark{flex:0 0 auto;width:46px;height:46px;border-radius:11px;
+  background:linear-gradient(150deg,var(--navy),var(--konecta));position:relative}
+.head .mark::after{content:"";position:absolute;left:11px;top:11px;right:11px;bottom:11px;
+  border:2.5px solid #fff;border-radius:4px}
+.head .htext{flex:1 1 auto;min-width:0}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--konecta);margin:2px 0 2px}
+.head h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.head .sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+.typebadge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--konecta);background:var(--faint);border-radius:5px;padding:2px 8px;margin-top:6px}
+
+/* "nasıl kullanılır" kutusu */
+.how{background:var(--faint);border-radius:9px;padding:11px 15px;margin-bottom:16px;font-size:13px}
+.how b{color:var(--konecta)}
+.how ol,.how ul{margin:6px 0 0;padding-left:20px}
+.how li{margin:3px 0}
+
+/* alt bilgi */
+.foot{margin-top:18px;border-top:1px solid var(--line);padding-top:9px;font-size:10.5px;color:var(--muted);
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* bölüm başlığı (tabaka içi) */
+.blk{font-size:13px;font-weight:700;color:var(--ink);margin:16px 0 7px;display:flex;align-items:center;gap:8px}
+.blk::before{content:"";width:14px;height:2px;background:var(--konecta);border-radius:2px}
+
+/* doldurulabilir satırlar */
+.fill{display:flex;flex-direction:column;gap:0}
+.fill .ln{border-bottom:1px dashed var(--line);height:24px}
+.fieldlabel{font-size:12.5px;font-weight:600;margin:10px 0 5px}
+
+/* ikili eşleştirme tablosu (ör. sabit→gelişim) */
+.pairs{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.pairs th{background:var(--navy);color:#fff;font-weight:600;padding:7px 10px;text-align:left;font-size:11.5px}
+.pairs td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;width:50%}
+.pairs tr:nth-child(even) td{background:var(--faint)}
+.pairs .arrow{color:var(--konecta);font-weight:700}
+
+/* veri/ızgara tablosu (ör. haftalık günlük) */
+.grid{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.grid thead th{background:var(--navy);color:#fff;font-weight:600;padding:7px 5px;font-size:11.5px;text-align:center}
+.grid thead th:first-child{text-align:left;padding-left:9px}
+.grid tbody th{background:var(--faint);color:var(--ink);font-weight:600;text-align:left;padding:6px 9px;font-size:11.5px;white-space:nowrap}
+.grid tbody td{border:1px solid var(--line);height:30px;padding:2px 6px;text-align:center}
+.grid tbody td.free{text-align:left}
+
+/* kontrol listesi */
+.check{list-style:none;margin:6px 0 0;padding:0}
+.check li{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:7px 0}
+.check li::before{content:"";flex:0 0 auto;width:15px;height:15px;border:1.6px solid var(--konecta);
+  border-radius:4px;margin-top:2px}
+
+/* not / uyarı */
+.note{background:var(--faint);border-radius:9px;padding:10px 14px;margin-top:12px;font-size:12.5px}
+.note b{color:var(--konecta)}
+.note.warn{background:#fbf0d8}
+.note.warn b{color:#8a5a00}
+
+/* iki sütun rehber kartları */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
+.gcard{border:1px solid var(--line);border-left:3px solid var(--konecta);border-radius:0 8px 8px 0;
+  padding:9px 12px;font-size:12.5px}
+.gcard b{color:var(--konecta)}
+
+/* çeyrek matris (Eisenhower, PUSULA vb.) */
+.axis-top{display:grid;grid-template-columns:34px 1fr 1fr;margin-bottom:6px}
+.axis-top .sp{grid-column:1}
+.axis-top .lbl{text-align:center;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:4px}
+.matrix{display:grid;grid-template-columns:34px 1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.rowlbl{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:11px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.q{border:1px solid var(--line);border-radius:11px;padding:12px 13px;min-height:140px;display:flex;flex-direction:column;background:var(--white)}
+.q .qh{display:flex;align-items:baseline;gap:8px;margin-bottom:3px;flex-wrap:wrap}
+.q .qtag{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.q .qrule{font-size:11.5px;color:var(--muted);font-weight:500}
+.q .lines{margin-top:8px;flex:1 1 auto;display:flex;flex-direction:column}
+.q .lines .ln{border-bottom:1px dashed var(--line);height:22px}
+.q.c1{border-top:4px solid var(--konecta)} .q.c1 .qtag{color:var(--konecta)}
+.q.c2{border-top:4px solid var(--navy)} .q.c2 .qtag{color:var(--navy)}
+.q.c3{border-top:4px solid var(--teal)} .q.c3 .qtag{color:var(--teal)}
+.q.c4{border-top:4px solid var(--grey)} .q.c4 .qtag{color:var(--grey)}
+
+/* baskı */
+@media print{
+  body{background:#fff}
+  .bar{display:none}
+  .sheet{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:0}
+  .sheet + .sheet{page-break-before:always}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:14mm}
+}

@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Materyal İçerik Planı — Liderlik Paketi</title>
+<meta name="description" content="Her uygulama dokümanının içerik iskeleti ve türü — üretim öncesi onay" />
+<style>
+  :root{
+    --bg:#f6f7fb; --surface:#ffffff; --surface-2:#eef1f8;
+    --ink:#14161f; --ink-soft:#3a3f52; --muted:#606780; --faint:#8b90a6;
+    --line:#e0e4ef; --line-strong:#cdd3e4;
+    --accent:#2800C8; --accent-2:#0F0F72;
+    --doc:#2800C8; --doc-bg:#ecebff; --doc-line:#c9c6ff;
+    --read:#0d6f79; --read-bg:#e2f4f4; --read-line:#b6e0e0;
+    --form-bg:#e6e8ff; --form-c:#2800C8;
+    --list-bg:#e2f4f4; --list-c:#0d6f79;
+    --card-bg:#fbf0d8; --card-c:#8a5a00;
+    --guide-bg:#eae7ff; --guide-c:#4b2ec0;
+    --shadow:0 1px 2px rgba(20,22,31,.04),0 4px 16px rgba(20,22,31,.05);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d0e14; --surface:#161824; --surface-2:#1c1f2e;
+      --ink:#eceef6; --ink-soft:#c3c7d6; --muted:#9297ac; --faint:#6b7089;
+      --line:#282c3d; --line-strong:#353a4f;
+      --accent:#8b93ff; --accent-2:#b3b9ff;
+      --doc:#a6abff; --doc-bg:#1e1d3a; --doc-line:#33306a;
+      --read:#5fc7cf; --read-bg:#0e2a2c; --read-line:#1c4a4d;
+      --form-bg:#20233f; --form-c:#a6abff;
+      --list-bg:#0e2a2c; --list-c:#5fc7cf;
+      --card-bg:#2a2109; --card-c:#e0b25a;
+      --guide-bg:#211d40; --guide-c:#b3a6ff;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 18px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0d0e14; --surface:#161824; --surface-2:#1c1f2e;
+    --ink:#eceef6; --ink-soft:#c3c7d6; --muted:#9297ac; --faint:#6b7089;
+    --line:#282c3d; --line-strong:#353a4f;
+    --accent:#8b93ff; --accent-2:#b3b9ff;
+    --doc:#a6abff; --doc-bg:#1e1d3a; --doc-line:#33306a;
+    --read:#5fc7cf; --read-bg:#0e2a2c; --read-line:#1c4a4d;
+    --form-bg:#20233f; --form-c:#a6abff;
+    --list-bg:#0e2a2c; --list-c:#5fc7cf;
+    --card-bg:#2a2109; --card-c:#e0b25a;
+    --guide-bg:#211d40; --guide-c:#b3a6ff;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 18px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Segoe UI",system-ui,Roboto,sans-serif;line-height:1.58;font-size:16px;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:940px;margin:0 auto;padding:0 20px}
+
+  header.top{background:linear-gradient(160deg,var(--accent-2),var(--accent));color:#fff;
+    padding:40px 0 34px;position:relative;overflow:hidden}
+  header.top::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 90% -10%,rgba(255,255,255,.15),transparent 46%)}
+  header.top .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.82;margin:0 0 10px}
+  header.top h1{margin:0;font-size:31px;line-height:1.14;font-weight:800;letter-spacing:-.02em;text-wrap:balance;max-width:22ch}
+  header.top p.lead{margin:13px 0 0;font-size:15.5px;opacity:.92;max-width:64ch}
+  .status{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.28);border-radius:100px;padding:6px 14px;font-size:12.5px;font-weight:600}
+  .status .dot{width:7px;height:7px;border-radius:50%;background:#F0FA00;box-shadow:0 0 0 3px rgba(240,250,0,.25)}
+
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 4px}
+  .lg{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:3px 9px}
+  .lg.form{color:var(--form-c);background:var(--form-bg)}
+  .lg.list{color:var(--list-c);background:var(--list-bg)}
+  .lg.card{color:var(--card-c);background:var(--card-bg)}
+  .lg.guide{color:var(--guide-c);background:var(--guide-bg)}
+
+  .level-head{display:flex;align-items:baseline;gap:12px;margin:38px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line-strong)}
+  .level-head .lv{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--accent);border-radius:6px;padding:3px 9px}
+  .level-head h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+
+  .mod{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .mh{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-bottom:4px}
+  .mid{font-size:12px;font-weight:800;color:#fff;background:var(--accent-2);border-radius:7px;padding:4px 9px;font-variant-numeric:tabular-nums}
+  .mt{font-weight:700;font-size:16.5px;letter-spacing:-.01em}
+
+  .doc{margin-top:14px;border-radius:11px;border:1px solid var(--doc-line);background:var(--doc-bg);padding:13px 15px}
+  .doc + .doc{margin-top:10px}
+  .doc .dhead{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+  .doc .dname{font-weight:700;font-size:15px;color:var(--ink)}
+  .typ{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:5px;padding:2px 8px}
+  .typ.form{color:var(--form-c);background:var(--form-bg)}
+  .typ.list{color:var(--list-c);background:var(--list-bg)}
+  .typ.card{color:var(--card-c);background:var(--card-bg)}
+  .typ.guide{color:var(--guide-c);background:var(--guide-bg)}
+  ul.out{margin:0;padding-left:0;list-style:none}
+  ul.out li{position:relative;padding-left:18px;margin:5px 0;font-size:14px;color:var(--ink-soft);line-height:1.5}
+  ul.out li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:1px;background:var(--doc)}
+  .reading{margin-top:12px;font-size:13.5px;color:var(--muted);padding-left:14px;border-left:2px solid var(--read-line)}
+  .reading b{color:var(--read)}
+
+  h2.sec{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:46px 0 4px;display:flex;align-items:center;gap:10px}
+  h2.sec::before{content:"";width:26px;height:2px;background:var(--accent);border-radius:2px}
+  .sec-note{color:var(--muted);font-size:14.5px;margin:0 0 8px;max-width:66ch}
+  a{color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  footer{margin:50px 0 40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+  footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Liderlik Paketi · Materyal Üretim — Adım 2</p>
+    <h1>Materyal İçerik Planı: Her Dokümanın İskeleti</h1>
+    <p class="lead">Analizde <em>ne</em> koyacağımıza karar verdik. Bu sayfa <em>içinde ne olacağını</em> gösterir: her uygulama dokümanının türü ve bölüm/alan başlıkları. Üstünde anlaşınca tasarlanmış (baskıya-hazır) dosyaları üretiriz.</p>
+    <span class="status"><span class="dot"></span>İçerik iskeleti · onay bekliyor · henüz üretilmedi</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="legend" aria-label="Doküman türleri">
+    <span class="lg form">◧ Form / Şablon — doldurulur</span>
+    <span class="lg list">☰ Kontrol Listesi — işaretlenir</span>
+    <span class="lg card">▭ Cep Kartı — yazdırılır, saklanır</span>
+    <span class="lg guide">❖ Rehber — okunur, başvurulur</span>
+  </div>
+
+  <!-- SEVIYE 1 -->
+  <div class="level-head"><span class="lv">Seviye 1</span><h2>Kendini Yönet</h2></div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M1</span><span class="mt">Growth Mindset</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Sabit → Gelişim Dil Kartı</span><span class="typ card">Cep Kartı</span></div>
+      <ul class="out">
+        <li>"Sabit refleks → Gelişim yaklaşımı" dönüşüm tablosu (6–8 tanıdık cümle çifti)</li>
+        <li>Süreç övgüsü: kişiyi değil kararı öven 3 örnek cümle</li>
+        <li>"Henüz" formülü: eksik cümlesini öğrenme yörüngesine çeviren 2 örnek</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Tetikleyicimi Tanı</span><span class="typ form">Çalışma Kâğıdı</span></div>
+      <ul class="out">
+        <li>Beni sabit zihniyete iten 3 an (boş alan)</li>
+        <li>Her an için önceden hazırladığım gelişim yanıtım (boş alan)</li>
+        <li>Bu hafta deneyeceğim tek geçiş + kime model olacağım</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> Dweck — "What Having a Growth Mindset Actually Means" (HBR, EN). <em>Fayda:</em> sahte gelişim zihniyeti tuzağını yazarın kendi ağzından ayırt edersin.</p>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M2</span><span class="mt">Duygusal Zekâ ile Liderlik</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Duraklat – Adlandır – Seç Kartı</span><span class="typ card">Cep Kartı</span></div>
+      <ul class="out">
+        <li>Üç adımın tanımı + her adım için tek yönlendirici soru</li>
+        <li>"Duyguya ad koy" — sık karışan duygular mini sözlüğü (kızgın/incinmiş, kaygılı/heyecanlı…)</li>
+        <li>Tepki vermeden önce 6 saniye kuralı hatırlatması</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Tetikleyici Günlüğü</span><span class="typ form">Çalışma Kâğıdı (7 gün)</span></div>
+      <ul class="out">
+        <li>Gün × [tetikleyici olay / hissettiğim / ilk dürtüm / seçtiğim yanıt] tablosu</li>
+        <li>Hafta sonu: tekrar eden tetikleyicim ne? (kısa özet alanı)</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> Goleman — "What Makes a Leader?" (HBR, EN). <em>Fayda:</em> duygusal zekânın liderlik performansındaki yerini kuran klasik.</p>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M3</span><span class="mt">Enerji ve Öncelik Yönetimi</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Eisenhower Matrisi — Öncelik Şablonu</span><span class="typ form">Form</span></div>
+      <ul class="out">
+        <li>Nasıl kullanılır: 3 adımlık kısa yönerge</li>
+        <li>2×2 matris — 4 boş kutu: <b>Yap</b> (acil+önemli) · <b>Planla</b> (önemli, acil değil) · <b>Devret</b> (acil, önemli değil) · <b>Ele/çıkar</b> (ikisi de değil)</li>
+        <li>"Neye evet, neye şimdi değil" mini karar rehberi (kutu altı)</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Haftalık Enerji Haritası</span><span class="typ form">Form</span></div>
+      <ul class="out">
+        <li>Gün × zaman dilimi ızgarası; yüksek/düşük enerji işaretleme</li>
+        <li>Kural: en önemli işi en yüksek enerji dilimine yerleştir</li>
+        <li>"Enerji hırsızları" listesi (boş) + bir tanesini bu hafta azaltma</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> Schwartz &amp; McCarthy — "Manage Your Energy, Not Your Time" (HBR, EN). <em>Fayda:</em> zaman değil enerji yönetimi tezinin kaynağı.</p>
+  </div>
+
+  <!-- SEVIYE 2 -->
+  <div class="level-head"><span class="lv">Seviye 2</span><h2>Ekibini Yönet</h2></div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M4</span><span class="mt">Durumsal Liderlik (PUSULA)</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">PUSULA Teşhis Kartı</span><span class="typ card">Cep Kartı</span></div>
+      <ul class="out">
+        <li>Beceri × İstek → 4 çeyrek; her çeyrek için doğru stil (S1 Yönlendir / S2 Koçla / S3 Destekle / S4 Devret)</li>
+        <li>Her stil için "ne yaparım / ne yapmam" tek satır</li>
+        <li>Teşhis sorusu: "Bu kişi bu işte ne kadar yetkin, ne kadar istekli?"</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Ekip Stil Haritası</span><span class="typ form">Çalışma Kâğıdı</span></div>
+      <ul class="out">
+        <li>Ekip üyesi × [görev / beceri düzeyi / istek düzeyi / seçtiğim stil] tablosu</li>
+        <li>"Aynı kişiye farklı işte farklı stil" hatırlatma notu</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> Hersey–Blanchard Situational Leadership özeti (MindTools, TR/EN). <em>Fayda:</em> dört stilin serbest erişimli net özeti.</p>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M5</span><span class="mt">Psikolojik Güvenlik</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Güvenli Soru Başlatıcıları Kartı</span><span class="typ card">Cep Kartı</span></div>
+      <ul class="out">
+        <li>Merak eden lider cümle kalıpları (yargılamadan soru sorma)</li>
+        <li>Hata anında güvenli tepki cümleleri</li>
+        <li>Susan bir ekipte söz açan 3 açılış</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Takım Güvenliği Nabız Şablonu</span><span class="typ form">Şablon</span></div>
+      <ul class="out">
+        <li>Ekibe anonim uygulanacak kısa öz-değerlendirme (T1'in 7 maddesiyle hizalı)</li>
+        <li>Sonucu ekiple konuşma rehberi: ne sorulur, ne sorulmaz</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> Google re:Work — "Understand team effectiveness" (EN, ücretsiz). <em>Fayda:</em> psikolojik güvenliğin ekip etkinliğindeki #1 rolünün kanıtı.</p>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M6</span><span class="mt">Geri Bildirim: SBI + Radical Candor</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">SBI Geri Bildirim Hazırlık Şablonu</span><span class="typ form">Form</span></div>
+      <ul class="out">
+        <li>Durum (ne zaman/nerede) — boş</li>
+        <li>Davranış (gözlemlenen, yorumsuz) — boş</li>
+        <li>Etki (bende/ekipte/işte yarattığı) — boş</li>
+        <li>Açılış cümlem + izleme adımı — boş</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Radical Candor 2×2 Kartı</span><span class="typ card">Cep Kartı</span></div>
+      <ul class="out">
+        <li>Kişisel önemseme × doğrudan meydan okuma karesi; 4 bölge adı</li>
+        <li>Her bölgeye düşmemek için tek uyarı (yıkıcı empati / iğneleyici saldırı / sahte samimiyet)</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> CCL — "Feedback That Works / SBI" (EN). <em>Fayda:</em> SBI çerçevesinin kurumsal kaynağı.</p>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M7</span><span class="mt">Zor Konuşmalar ve Çatışma</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Zor Konuşma Hazırlık Formu</span><span class="typ form">Form</span></div>
+      <ul class="out">
+        <li>Konuşmanın amacı + istemediğim sonuç</li>
+        <li>Açılış cümlem (suçlamayan)</li>
+        <li>Karşı taraf şöyle tepki verirse → yanıt planım (3 senaryo)</li>
+        <li>Ortak zemin / anlaşma çıkışı</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">De-eskalasyon Cümleleri Kartı</span><span class="typ card">Cep Kartı</span></div>
+      <ul class="out">
+        <li>Savunmacı/duygusal ana özel yatıştırıcı cümleler</li>
+        <li>"Duyduğumu göstermek" ifadeleri; molaya alma cümlesi</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> Stone &amp; Heen — "Difficult Conversations" özeti (EN). <em>Fayda:</em> her zor konuşmadaki üç katmanı görürsün.</p>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M8</span><span class="mt">Koçvari Liderlik: GROW</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">GROW Soru Kartı</span><span class="typ card">Cep Kartı</span></div>
+      <ul class="out">
+        <li>Goal / Reality / Options / Will — her aşama için 3–4 hazır güçlü soru</li>
+        <li>"Tavsiye verme, soru sor" hatırlatması + kaçınılacak kapalı sorular</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">GROW Seans Planlayıcı</span><span class="typ form">Form</span></div>
+      <ul class="out">
+        <li>Görüşme öncesi: konu + hedef</li>
+        <li>Dört aşama için not alanı</li>
+        <li>Çıkış: kişinin taahhüdü + izleme tarihi</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> Whitmore — GROW modeli özeti (TR/EN). <em>Fayda:</em> koçluk sorularının kökeni ve mantığı.</p>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M9</span><span class="mt">Delegasyon ve Yetkilendirme</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Delegasyon Karar &amp; Brief Kontrol Listesi</span><span class="typ list">Kontrol Listesi</span></div>
+      <ul class="out">
+        <li>Devredilir mi? (bende kalması şart mı testi)</li>
+        <li>Kime? (beceri/istek + gelişim fırsatı)</li>
+        <li>Brief: sonuç, sınırlar, yetki, kaynak, tarih — işaretlemeli</li>
+        <li>Takip: kontrol noktası kararlaştırıldı mı?</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">7 Yetki Düzeyi Kartı</span><span class="typ card">Cep Kartı</span></div>
+      <ul class="out">
+        <li>"Bilgi ver → öner → danış → birlikte karar → …→ tam devret" merdiveni</li>
+        <li>Her düzeyde kimin karar verdiği tek satır</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> Oncken &amp; Wass — "Who's Got the Monkey?" (HBR, EN). <em>Fayda:</em> işi neden geri devraldığını ve nasıl bırakacağını gösterir.</p>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M10</span><span class="mt">Motivasyon, Takdir ve Bağlılık</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Anlamlı Takdir Kartı</span><span class="typ card">Cep Kartı</span></div>
+      <ul class="out">
+        <li>İçsel motivasyonu besleyen takdir formülü (spesifik + etkiyi söyle)</li>
+        <li>"Aferin"in ötesinde 6 örnek takdir cümlesi</li>
+        <li>Farklı kişiye farklı takdir (herkes aynı istemiyor) notu</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Haftalık Tanıma Planı</span><span class="typ form">Çalışma Kâğıdı</span></div>
+      <ul class="out">
+        <li>Bu hafta kimi, neyi, nasıl tanıyacağım (tablo)</li>
+        <li>Motivasyon kaynağı gözlemi: kim neyle canlanıyor?</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> Pink — "Drive" özeti (Otonomi–Ustalık–Amaç, EN). <em>Fayda:</em> dış ödülün ötesinde içsel motivasyonun üç kaldıracı.</p>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M11</span><span class="mt">Ekip İyi Oluşu ve Tükenmişlik</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Tükenmişlik Erken Uyarı Kontrol Listesi</span><span class="typ list">Kontrol Listesi</span></div>
+      <ul class="out">
+        <li>Davranış işaretleri (geri çekilme, sinirlilik, devamsızlık…)</li>
+        <li>Dil/ton işaretleri (alaycılık, umutsuzluk…)</li>
+        <li>Performans/ritim işaretleri (kalite düşüşü, aşırı mesai…)</li>
+        <li>"Fark edince ne yaparım" ilk adım</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Yük Dengeleme &amp; Koruyucu Liderlik Kâğıdı</span><span class="typ form">Çalışma Kâğıdı</span></div>
+      <ul class="out">
+        <li>Ekip üyesi × mevcut yük / risk / koruyucu aksiyon tablosu</li>
+        <li>Kendi enerjimi koruma: sınır koyma notu</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> Maslach tükenmişlik boyutları + WHO tanımı (EN). <em>Fayda:</em> tükenmişliğin üç boyutunu ve sınırını netleştirir.</p>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M12</span><span class="mt">Etkili 1:1 Görüşme Tasarımı</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">1:1 Görüşme Şablonu</span><span class="typ form">Şablon</span></div>
+      <ul class="out">
+        <li>Gündem: onların konusu önce (boş) → benim konum</li>
+        <li>Açık soru seti (durum/engel/gelişim/moral)</li>
+        <li>Taahhütler + bir sonraki görüşmeye taşınan</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">"İlk 3 Gücünü Kullan" Kartı</span><span class="typ card">Cep Kartı</span></div>
+      <ul class="out">
+        <li>T2 güçlü yönler çıktısını 1:1'e bağlama: gücü işe koşan sorular</li>
+        <li>Kişinin güçlü yönünü büyütme mini planı</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> Zhuo — "The Making of a Manager", 1:1 bölümü (EN). <em>Fayda:</em> birebir görüşmeyi ritüele dönüştürme pratikleri.</p>
+  </div>
+
+  <!-- SEVIYE 3 -->
+  <div class="level-head"><span class="lv">Seviye 3</span><h2>Uzaktaki Ekibini Yönet</h2></div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M13</span><span class="mt">Asenkron İletişim ve Dokümantasyon</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Asenkron Yazı / Karar Dokümanı Şablonu</span><span class="typ form">Şablon</span></div>
+      <ul class="out">
+        <li>TL;DR (tek cümle özet)</li>
+        <li>Bağlam → Öneri → Karar/İstenen aksiyon iskeleti</li>
+        <li>Sahibi / tarih / geri bildirim yolu alanları</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">"Toplantıyı Yazıya Çevir" Kontrol Listesi</span><span class="typ list">Kontrol Listesi</span></div>
+      <ul class="out">
+        <li>Bu gerçekten toplantı mı, yazı mı olmalı? testi</li>
+        <li>Yazıya geçmeden önce netleştir: karar mı, tartışma mı, bilgi mi</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> 37signals — "Guide to Internal Communication" (EN, ücretsiz). <em>Fayda:</em> asenkron/yazılı iletişimin uçtan uca ilkeleri.</p>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M14</span><span class="mt">Uzaktan Güven ve Bağlılık</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Uzaktan Güven Ritüelleri Kartı</span><span class="typ card">Cep Kartı</span></div>
+      <ul class="out">
+        <li>Sonuçla güven kuran ritüeller (izlemeden güvenme)</li>
+        <li>Görünürlük ≠ üretkenlik hatırlatması</li>
+        <li>Uzaktan bağ kuran küçük düzenli anlar</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Uzaktan Bağ Kurma / Onboarding Kontrol Listesi</span><span class="typ list">Kontrol Listesi</span></div>
+      <ul class="out">
+        <li>Yeni katılan için ilk 2 hafta dahil etme adımları</li>
+        <li>Dışlanma riski taşıyan sinyaller</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> HBR — "A Guide to Managing Your (Newly) Remote Workers" (EN). <em>Fayda:</em> uzaktan yönetimin pratik temel rehberi.</p>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M15</span><span class="mt">Hibrit Toplantılar ve Proximity Bias</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Hibrit Toplantı Kolaylaştırma Kontrol Listesi</span><span class="typ list">Kontrol Listesi</span></div>
+      <ul class="out">
+        <li>Öncesi: gündem paylaşımı, uzaktakine eşit hazırlık</li>
+        <li>Sırasında: söz sırası, uzaktakini ilk sorma, sohbeti takip</li>
+        <li>Sonrası: kararların yazılı görünürlüğü</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Proximity Bias Öz-kontrol Kartı</span><span class="typ card">Cep Kartı</span></div>
+      <ul class="out">
+        <li>Yakınımdakine ayrıcalık veriyor muyum? kontrol soruları</li>
+        <li>Terfi/görev/övgü dağılımında yakınlık yanlılığı denetimi</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> HBR — proximity bias / hibrit eşitlik makalesi (EN). <em>Fayda:</em> uzaktakinin görünmez dezavantajını fark edersin.</p>
+  </div>
+
+  <!-- SEVIYE 4 -->
+  <div class="level-head"><span class="lv">Seviye 4</span><h2>Çağın Liderliği</h2></div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M16</span><span class="mt">Veri ile Yönetmek</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Ekip Sağlık Metrikleri Panosu Şablonu</span><span class="typ form">Şablon</span></div>
+      <ul class="out">
+        <li>Evrensel metrik kategorileri: kalite / bağlılık / gelişim / akış (boş)</li>
+        <li>Her metrik için: ne ölçer / nasıl bakılır / hedef değil sinyal notu</li>
+        <li>"Kişiyi değil sistemi ölç" uyarı bandı</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Metrik Seçim Rehberi</span><span class="typ guide">Rehber</span></div>
+      <ul class="out">
+        <li>İyi metrik testi: davranışı çarpıtır mı?</li>
+        <li>Vanity vs. anlamlı metrik ayrımı örnekleri</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> Doerr — "Measure What Matters" (OKR) özeti (EN). <em>Fayda:</em> anlamlı hedef/metrik kurma çerçevesi.</p>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M17</span><span class="mt">AI Okuryazarlığı ve Prompt Temelleri</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Prompt İskeleti Kartı</span><span class="typ card">Cep Kartı</span></div>
+      <ul class="out">
+        <li>Rol → Görev → Bağlam → Format → Örnek beş bloğu, doldurulabilir</li>
+        <li>İyi vs. zayıf prompt yan yana örnek</li>
+        <li>Doğrulama refleksi: çıktıyı kör kabul etme notu</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Yönetici AI Senaryoları Kontrol Listesi</span><span class="typ list">Kontrol Listesi</span></div>
+      <ul class="out">
+        <li>Günlük işlerde AI kullanılabilecek yerler (özet, taslak, beyin fırtınası…)</li>
+        <li>AI'a verilmez: gizli/kişisel veri, nihai insan kararı</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> Resmî, ücretsiz prompt rehberi (EN; üretimde güncel link doğrulanır). <em>Fayda:</em> temel prompt tekniklerinin sağlayıcı kaynağı.</p>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M18</span><span class="mt">Günlük Liderlikte AI</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Yönetim Akışlarında AI Kullanım Kartı</span><span class="typ card">Cep Kartı</span></div>
+      <ul class="out">
+        <li>Toplantı özeti / geri bildirim taslağı / 1:1 hazırlık — hazır prompt fikirleri</li>
+        <li>Her işte: AI taslak yapar, insan karar verir sınırı</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">"AI'a Devret / Devretme" Kontrol Listesi</span><span class="typ list">Kontrol Listesi</span></div>
+      <ul class="out">
+        <li>Devredilebilir işler (tekrarlı, taslak, biçim)</li>
+        <li>Devredilemez (empati, takdir, zor karar, gizli veri)</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> HBR — üretken AI ile yönetimi güçlendirme (EN). <em>Fayda:</em> AI'ı insanın yerine değil, yanında kullanma örnekleri.</p>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">M19</span><span class="mt">Ekibin AI &amp; Değişim Adaptasyonu</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Değişim İletişim Planı Şablonu</span><span class="typ form">Şablon</span></div>
+      <ul class="out">
+        <li>Neden → Ne değişiyor → Ekibe etkisi → Endişeler &amp; yanıtlar iskeleti</li>
+        <li>Kim, ne zaman, hangi kanaldan duyacak</li>
+      </ul>
+    </div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Ekip AI Konuşma Rehberi</span><span class="typ guide">Rehber</span></div>
+      <ul class="out">
+        <li>AI kaygısını açan konuşma başlatıcıları (kuşak/farklılık etiketlemeden)</li>
+        <li>Direnci merakla karşılama cümleleri</li>
+      </ul>
+    </div>
+    <p class="reading"><b>Dış okuma:</b> Grant — "Originals" özeti + ADKAR/Kotter değişim çerçevesi (EN). <em>Fayda:</em> yeniliği savunma ve değişimi yönetme haritası.</p>
+  </div>
+
+  <!-- EKSTRA -->
+  <h2 class="sec">Testler &amp; paket sonu</h2>
+  <p class="sec-note">Modül dışı iki materyal daha.</p>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">T0/T2</span><span class="mt">Test sonuç yorumu</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">"Sonucunu Nasıl Okursun" Kılavuzu + Güçlü Yönler Kartı</span><span class="typ guide">Rehber + Cep Kartı</span></div>
+      <ul class="out">
+        <li>T0-A/T0-B bant yorumları (Düşük/Orta/Yüksek ne anlama gelir)</li>
+        <li>Hangi bant hangi modüle yönlendirir tablosu</li>
+        <li>T2 güçlü yönler: ilk 3 gücü ve nasıl kullanılır kartı</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mod">
+    <div class="mh"><span class="mid">★</span><span class="mt">Paket sonu: Liderlik Cep Kılavuzu</span></div>
+    <div class="doc">
+      <div class="dhead"><span class="dname">Master "Liderlik Cep Kılavuzu"</span><span class="typ guide">Derleme Rehber</span></div>
+      <ul class="out">
+        <li>Yolculuktaki tüm cep kartlarının tek markalı PDF'te derlemesi</li>
+        <li>Seviye seviye içindekiler; masada tutulacak 8–12 sayfa</li>
+        <li>Arkada: tüm dış okumaların künye listesi</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <p><b>Sıradaki adım:</b> Bu iskeleti oku. Eklemek/çıkarmak istediğin başlık, değiştirmek istediğin tür (form↔kart) varsa söyle — güncellerim. <b>Tamamen anlaşınca</b>, önce <b>M3 Eisenhower</b>'ı tasarlanmış baskıya-hazır dosya olarak üretirim (senin örneğin); görünümü onaylayınca kalan hepsini aynı kalıpla basarım.</p>
+    <p style="margin-top:10px;color:var(--faint)">Her doküman: tek stil, Konecta mavi-beyaz, A4 baskıya-hazır. Sen Ctrl+P → PDF ile alırsın. Teknolog "Drive'a yükle → Rise'da İndir butonu" adımı her materyalin yanına eklenecek.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Materials — Download, Invite Text, Resources | Leadership Package</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--konecta:#2800C8;--navy:#0F0F72;--ink:#151515;--muted:#5c6070;--line:#e0e4ef;
+    --bg:#f6f7fb;--card:#fff;--faint:#eef0f6;
+    --oku:#2800C8;--oku-bg:#ecebff;--uye:#0d6f79;--uye-bg:#e2f4f4;--takip:#7a4ec0;--takip-bg:#f0eaff;--izle:#8a5a00;--izle-bg:#fbf0d8}
+  @media (prefers-color-scheme:dark){:root{--ink:#eceef6;--muted:#9297ac;--line:#282c3d;--bg:#0d0e14;--card:#161824;--faint:#1c1f2e;
+    --konecta:#8b93ff;--navy:#b3b9ff;--oku:#a6abff;--oku-bg:#1e1d3a;--uye:#5fc7cf;--uye-bg:#0e2a2c;--takip:#b3a6ff;--takip-bg:#211d40;--izle:#e0b25a;--izle-bg:#2a2109}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;
+    font-family:"Poppins",-apple-system,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+  header.top{background:linear-gradient(160deg,var(--navy),var(--konecta));color:#fff;padding:34px 0 28px}
+  header.top .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.85;margin:0 0 8px}
+  header.top h1{margin:0;font-size:27px;font-weight:800;letter-spacing:-.02em}
+  header.top p{margin:10px 0 0;font-size:14.5px;opacity:.92;max-width:64ch}
+  .lang{float:right;font-size:12.5px;font-weight:700;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:5px 11px}
+  .lang:hover{background:rgba(255,255,255,.15)}
+  .zipbtn{display:inline-flex;align-items:center;gap:9px;margin-top:18px;background:#fff;color:var(--konecta);
+    font-weight:700;font-size:14.5px;text-decoration:none;border-radius:10px;padding:11px 18px}
+  .tip{background:var(--faint);border:1px solid var(--line);border-radius:11px;padding:12px 15px;margin:18px 0;font-size:13px;color:var(--muted)}
+  .tip b{color:var(--ink)}
+  .lvl{margin:26px 0 10px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--konecta);border-bottom:1px solid var(--line);padding-bottom:6px}
+  .mod{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin-bottom:12px}
+  .mh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+  .mid{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#fff;background:var(--navy);border-radius:7px;padding:4px 8px}
+  .mt{font-weight:700;font-size:15.5px;flex:1 1 auto;min-width:0}
+  .act{flex:0 0 auto;display:flex;gap:7px}
+  .a{font-size:12.5px;font-weight:600;text-decoration:none;border-radius:7px;padding:6px 11px;white-space:nowrap}
+  .a.view{color:var(--konecta);background:var(--faint);border:1px solid var(--line)}
+  .a.pdf{color:#fff;background:var(--konecta)}
+  .a:hover{opacity:.9}
+  .place{background:var(--faint);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .place .lab{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .place .lab .t{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--konecta)}
+  .copybtn{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--konecta);background:var(--card);
+    border:1px solid var(--line);border-radius:7px;padding:4px 10px;cursor:pointer}
+  .copybtn:hover{border-color:var(--konecta)}
+  .ptext{margin:0;font-size:13.5px;color:var(--ink);line-height:1.6}
+  .res{list-style:none;margin:10px 0 0;padding:0}
+  .res li{display:flex;gap:8px;align-items:baseline;font-size:12.5px;margin:5px 0;flex-wrap:wrap}
+  .badge{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:5px;padding:2px 6px}
+  .b-oku{color:var(--oku);background:var(--oku-bg)} .b-uye{color:var(--uye);background:var(--uye-bg)}
+  .b-takip{color:var(--takip);background:var(--takip-bg)} .b-izle{color:var(--izle);background:var(--izle-bg)}
+  .res a{color:var(--konecta);font-weight:600;text-decoration:none;word-break:break-word}
+  .res a:hover{text-decoration:underline}
+  .res .f{color:var(--muted)}
+  footer{color:var(--muted);font-size:12.5px;padding:22px 0 40px;margin-top:24px;border-top:1px solid var(--line)}
+  a{color:var(--konecta)}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;
+    padding:10px 18px;border-radius:8px;font-size:13px;opacity:0;transition:.2s;pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="lang" href="../indir.html">Türkçe</a>
+  <p class="eyebrow">Leadership Package · Toolkit</p>
+  <h1>Materials</h1>
+  <p>For each module's document: one-click <b>PDF</b>, a <b>ready participant invite text</b> to paste for learners, and <b>trusted resource links</b> — all in one place.</p>
+  <a class="zipbtn" href="leadership-materials-en.zip">⤓ Download all (ZIP · 21 documents)</a>
+</div></header>
+
+<div class="wrap">
+  <div class="tip"><b>How to use:</b> <b>View</b> = open the document. <b>PDF</b> = the file downloads straight to your computer (Downloads folder). In Rise, add a <b>Button</b> to the module → set its link to the PDF; use <b>"Copy"</b> to grab the invite text below and paste it next to the button, with the resource links underneath.</div>
+
+  <div class="lvl">Level 1 — Manage Yourself</div>
+
+  <div class="mod"><div class="mh"><span class="mid">M1</span><span class="mt">Growth Mindset</span>
+    <span class="act"><a class="a view" href="m01-growth-mindset.html">View</a><a class="a pdf" href="m01-growth-mindset.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and print the Language Card and worksheet we prepared on the growth mindset topic from the training; use them to change your language in a trigger moment and to spot in advance the moments that push you into a fixed mindset. To keep feeding yourself in this area, subscribe to James Clear's weekly "3-2-1" newsletter and watch Carol Dweck's TED talk. To avoid the "just trying hard is enough" trap, we recommend reading Dweck's HBR piece.</p></div>
+    <ul class="res">
+      <li><span class="badge b-uye">Subscribe</span><a href="https://jamesclear.com/3-2-1" target="_blank" rel="noopener">James Clear · 3-2-1 newsletter</a></li>
+      <li><span class="badge b-izle">Watch</span><a href="https://www.ted.com/talks/carol_dweck_the_power_of_believing_that_you_can_improve" target="_blank" rel="noopener">Carol Dweck · TED</a></li>
+      <li><span class="badge b-oku">Read</span><a href="https://hbr.org/2016/01/what-having-a-growth-mindset-actually-means" target="_blank" rel="noopener">HBR · What having a growth mindset actually means</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M2</span><span class="mt">Leading with Emotional Intelligence</span>
+    <span class="act"><a class="a view" href="m02-duygusal-zeka.html">View</a><a class="a pdf" href="m02-duygusal-zeka.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the Pause–Name–Choose card and one-week trigger journal we prepared on noticing and managing emotions; they're great for pausing before you react and seeing your own patterns. To go deeper, follow Brené Brown's podcasts and Daniel Goleman. To see emotional intelligence's place in leadership performance, we recommend Goleman's classic HBR piece "What Makes a Leader?".</p></div>
+    <ul class="res">
+      <li><span class="badge b-takip">Follow</span><a href="https://brenebrown.com/podcasts/" target="_blank" rel="noopener">Brené Brown · Podcasts</a></li>
+      <li><span class="badge b-takip">Follow</span><a href="https://www.danielgoleman.info/" target="_blank" rel="noopener">Daniel Goleman</a></li>
+      <li><span class="badge b-oku">Read</span><a href="https://hbr.org/2004/01/what-makes-a-leader" target="_blank" rel="noopener">HBR · What Makes a Leader?</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M3</span><span class="mt">Energy & Priority Management</span>
+    <span class="act"><a class="a view" href="m03-eisenhower.html">View</a><a class="a pdf" href="m03-eisenhower.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and print the Eisenhower Matrix and Weekly Energy Map forms we prepared on energy and priority management; fill them in to prioritize your tasks and place the most important work at your highest energy. To grasp the method better, see Todoist's free Eisenhower guide and the HBR piece "Manage Your Energy, Not Your Time" (the source of the energy-management thesis). For regular food for thought on focus and decision-making, subscribe to Farnam Street's "Brain Food".</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Read</span><a href="https://todoist.com/productivity-methods/eisenhower-matrix" target="_blank" rel="noopener">Todoist · Eisenhower Matrix</a></li>
+      <li><span class="badge b-oku">Read</span><a href="https://hbr.org/2007/10/manage-your-energy-not-your-time" target="_blank" rel="noopener">HBR · Manage Your Energy, Not Your Time</a></li>
+      <li><span class="badge b-uye">Subscribe</span><a href="https://fs.blog/newsletter/" target="_blank" rel="noopener">Farnam Street · Brain Food</a></li>
+    </ul>
+  </div>
+
+  <div class="lvl">Level 2 — Manage Your Team</div>
+
+  <div class="mod"><div class="mh"><span class="mid">M4</span><span class="mt">Situational Leadership</span>
+    <span class="act"><a class="a view" href="m04-durumsal-liderlik.html">View</a><a class="a pdf" href="m04-durumsal-liderlik.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the PUSULA Diagnosis Card and Team Style Map we prepared on situational leadership; fill them in to choose the right style for each team member based on their situation on the task. To refresh the model, see MindTools' situational leadership summary and follow the source of the approach, Ken Blanchard (SLII).</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Read</span><a href="https://www.mindtools.com/a3drgxj/the-situational-leadership-model" target="_blank" rel="noopener">MindTools · Situational Leadership</a></li>
+      <li><span class="badge b-takip">Follow</span><a href="https://www.kenblanchard.com/" target="_blank" rel="noopener">Ken Blanchard · SLII</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M5</span><span class="mt">Psychological Safety</span>
+    <span class="act"><a class="a view" href="m05-psikolojik-guvenlik.html">View</a><a class="a pdf" href="m05-psikolojik-guvenlik.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the Safe Question Starters card and the Pulse Template you can run anonymously with your team. To see the evidence, read Google re:Work's free "Team effectiveness" guide, follow the field's founder Amy Edmondson, and watch the module's TED by Edmondson.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Read</span><a href="https://rework.withgoogle.com/guides/understanding-team-effectiveness/" target="_blank" rel="noopener">Google re:Work · Team effectiveness</a></li>
+      <li><span class="badge b-takip">Follow</span><a href="https://amycedmondson.com/resources/" target="_blank" rel="noopener">Amy Edmondson · Resources</a></li>
+      <li><span class="badge b-izle">Watch</span><a href="https://www.ted.com/talks/amy_edmondson_how_to_turn_a_group_of_strangers_into_a_team" target="_blank" rel="noopener">Edmondson · TED</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M6</span><span class="mt">Effective Feedback</span>
+    <span class="act"><a class="a view" href="m06-geri-bildirim.html">View</a><a class="a pdf" href="m06-geri-bildirim.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the SBI Preparation Template and Radical Candor 2×2 card we prepared on effective feedback; fill them in before a tough feedback conversation to prepare. To build this skill, follow Radical Candor (podcast and short videos), and read CCL's piece to learn the SBI framework from its institutional source.</p></div>
+    <ul class="res">
+      <li><span class="badge b-takip">Follow</span><a href="https://www.radicalcandor.com/" target="_blank" rel="noopener">Radical Candor</a></li>
+      <li><span class="badge b-oku">Read</span><a href="https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/" target="_blank" rel="noopener">CCL · SBI model</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M7</span><span class="mt">Difficult Conversations & Conflict</span>
+    <span class="act"><a class="a view" href="m07-zor-konusmalar.html">View</a><a class="a pdf" href="m07-zor-konusmalar.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the Difficult Conversation Preparation Form and De-escalation Lines card we prepared on difficult conversations and conflict; keep them at hand to plan before a tense conversation and to have tension-lowering lines ready. To go deeper, read the Crucial Learning blog.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Read</span><a href="https://cruciallearning.com/blog/" target="_blank" rel="noopener">Crucial Learning · Blog</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M8</span><span class="mt">Coaching Leadership (GROW)</span>
+    <span class="act"><a class="a view" href="m08-grow.html">View</a><a class="a pdf" href="m08-grow.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the GROW Question Card and Session Planner we prepared on coaching leadership (GROW); turn to them to ask the right questions instead of giving advice in a coaching conversation. To reinforce the model, read MindTools' GROW explanation, and to see its origin, Performance Consultants.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Read</span><a href="https://www.mindtools.com/an0fzpz/the-grow-model-of-coaching-and-mentoring" target="_blank" rel="noopener">MindTools · GROW model</a></li>
+      <li><span class="badge b-oku">Read</span><a href="https://www.performanceconsultants.com/grow-model" target="_blank" rel="noopener">Performance Consultants · GROW</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M9</span><span class="mt">Delegation & Empowerment</span>
+    <span class="act"><a class="a view" href="m09-delegasyon.html">View</a><a class="a pdf" href="m09-delegasyon.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the Decision & Brief Checklist and 7 Levels of Authority card we prepared on delegation; check them before delegating so you don't leave an incomplete brief. To understand why work comes back to you unnoticed, we recommend HBR's classic "Who's Got the Monkey?".</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Read</span><a href="https://hbr.org/1999/11/management-time-whos-got-the-monkey" target="_blank" rel="noopener">HBR · Who's Got the Monkey?</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M10</span><span class="mt">Motivation, Recognition & Engagement</span>
+    <span class="act"><a class="a view" href="m10-motivasyon.html">View</a><a class="a pdf" href="m10-motivasyon.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the Meaningful Recognition card and Weekly Recognition Plan we prepared on motivation, recognition and engagement; fill them in to set a rhythm for the week instead of leaving recognition to chance. For more on intrinsic motivation, follow Dan Pink's Pinkcast.</p></div>
+    <ul class="res">
+      <li><span class="badge b-takip">Follow</span><a href="https://www.danpink.com/pinkcast/" target="_blank" rel="noopener">Dan Pink · Pinkcast</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M11</span><span class="mt">Team Well-being & Burnout</span>
+    <span class="act"><a class="a view" href="m11-iyi-olus.html">View</a><a class="a pdf" href="m11-iyi-olus.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the Early Warning Checklist and Load Balancing worksheet we prepared on team well-being and preventing burnout; turn to them to notice early signs in your team and plan a protective step. For the official framework, see WHO's burnout definition, and watch the module's TED by Shawn Achor.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Read</span><a href="https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases" target="_blank" rel="noopener">WHO · Burnout definition</a></li>
+      <li><span class="badge b-izle">Watch</span><a href="https://www.ted.com/talks/shawn_achor_the_happy_secret_to_better_work" target="_blank" rel="noopener">Shawn Achor · TED</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M12</span><span class="mt">Effective 1:1 Meetings</span>
+    <span class="act"><a class="a view" href="m12-birebir.html">View</a><a class="a pdf" href="m12-birebir.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the 1:1 Meeting Template and "Use Your Top 3 Strengths" card we prepared on effective 1:1s; fill them in to enter each meeting prepared and bring strengths into the conversation. To go deeper, follow Julie Zhuo ("The Making of a Manager") and read Radical Candor's 1:1 posts.</p></div>
+    <ul class="res">
+      <li><span class="badge b-takip">Follow</span><a href="https://www.juliezhuo.com/" target="_blank" rel="noopener">Julie Zhuo · Making of a Manager</a></li>
+      <li><span class="badge b-oku">Read</span><a href="https://www.radicalcandor.com/blog/" target="_blank" rel="noopener">Radical Candor · Blog</a></li>
+    </ul>
+  </div>
+
+  <div class="lvl">Level 3 — Manage Your Remote Team</div>
+
+  <div class="mod"><div class="mh"><span class="mid">M13</span><span class="mt">Asynchronous Communication</span>
+    <span class="act"><a class="a view" href="m13-asenkron.html">View</a><a class="a pdf" href="m13-asenkron.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the Decision Document Template and "Turn the Meeting into Writing" checklist we prepared on asynchronous communication and documentation; turn to them to write decisions clearly and lastingly. To see the principles from the source, read 37signals' free "Internal Communication" guide and watch the module's TED by Jason Fried.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Read</span><a href="https://37signals.com/how-we-communicate" target="_blank" rel="noopener">37signals · Internal Communication</a></li>
+      <li><span class="badge b-izle">Watch</span><a href="https://www.ted.com/talks/jason_fried_why_work_doesn_t_happen_at_work" target="_blank" rel="noopener">Jason Fried · TED</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M14</span><span class="mt">Remote Trust & Engagement</span>
+    <span class="act"><a class="a view" href="m14-uzaktan-guven.html">View</a><a class="a pdf" href="m14-uzaktan-guven.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the Remote Trust Rituals card and Connection Checklist we prepared on remote trust and engagement; turn to them to deliberately design the bond with your remote team. For a comprehensive resource, read GitLab's free "All-Remote" guide.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Read</span><a href="https://handbook.gitlab.com/handbook/company/culture/all-remote/" target="_blank" rel="noopener">GitLab · All-Remote guide</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M15</span><span class="mt">Hybrid Meetings & Proximity Bias</span>
+    <span class="act"><a class="a view" href="m15-hibrit.html">View</a><a class="a pdf" href="m15-hibrit.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the Facilitation Checklist and Self-check card we prepared on hybrid meetings and proximity bias; turn to them before and after meetings to give remote and in-room people an equal voice. To go deeper, read HBR's piece on the hidden risks of hybrid work.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Read</span><a href="https://hbr.org/2022/10/how-to-manage-the-hidden-risks-of-hybrid-work" target="_blank" rel="noopener">HBR · Hidden risks of hybrid work</a></li>
+    </ul>
+  </div>
+
+  <div class="lvl">Level 4 — Leadership for the Age</div>
+
+  <div class="mod"><div class="mh"><span class="mid">M16</span><span class="mt">Managing with Data</span>
+    <span class="act"><a class="a view" href="m16-veri.html">View</a><a class="a pdf" href="m16-veri.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the Team Health Metrics Dashboard and Metric Selection Guide we prepared on managing with data; fill them in to build meaningful metrics that measure the system, not the person. For building meaningful goals and metrics, see John Doerr's "What Matters" (OKR) resources.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Read</span><a href="https://www.whatmatters.com/" target="_blank" rel="noopener">What Matters · OKR (John Doerr)</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M17</span><span class="mt">AI Literacy & Prompting</span>
+    <span class="act"><a class="a view" href="m17-ai-okuryazarlik.html">View</a><a class="a pdf" href="m17-ai-okuryazarlik.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the Prompt Skeleton card and Manager AI Scenarios checklist we prepared on AI literacy and prompt basics; turn to them to write prompts that give better results. For a free, open course, sign up for Learn Prompting, and for practical tips read Google Workspace's effective-prompts guide.</p></div>
+    <ul class="res">
+      <li><span class="badge b-uye">Sign up</span><a href="https://learnprompting.org/" target="_blank" rel="noopener">Learn Prompting</a></li>
+      <li><span class="badge b-oku">Read</span><a href="https://workspace.google.com/resources/ai/writing-effective-prompts/" target="_blank" rel="noopener">Google Workspace · Effective prompts guide</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M18</span><span class="mt">AI in Everyday Leadership</span>
+    <span class="act"><a class="a view" href="m18-gunluk-ai.html">View</a><a class="a pdf" href="m18-gunluk-ai.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the AI Usage card and "Delegate / Don't" checklist we prepared on AI in everyday leadership; turn to them to decide which work to hand to AI and which to keep with people. For examples of using AI in the service of management, read HBR's generative-AI content.</p></div>
+    <ul class="res">
+      <li><span class="badge b-oku">Read</span><a href="https://hbr.org/topic/subject/generative-ai" target="_blank" rel="noopener">HBR · Generative AI (management)</a></li>
+    </ul>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">M19</span><span class="mt">Change & AI Adaptation</span>
+    <span class="act"><a class="a view" href="m19-degisim.html">View</a><a class="a pdf" href="m19-degisim.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and use the Change Communication Plan Template and Team AI Conversation Guide we prepared on change and AI adaptation; fill them in to explain change clearly to your team and meet anxiety with curiosity. To feed yourself here, follow Adam Grant (Re:Thinking podcast and "Granted" newsletter); for change frameworks, read Kotter's 8 steps and Prosci's ADKAR model.</p></div>
+    <ul class="res">
+      <li><span class="badge b-takip">Follow</span><a href="https://adamgrant.net/" target="_blank" rel="noopener">Adam Grant</a></li>
+      <li><span class="badge b-oku">Read</span><a href="https://www.kotterinc.com/methodology/8-steps/" target="_blank" rel="noopener">Kotter · 8-Step Change</a></li>
+      <li><span class="badge b-oku">Read</span><a href="https://www.prosci.com/methodology/adkar" target="_blank" rel="noopener">Prosci · ADKAR model</a></li>
+    </ul>
+  </div>
+
+  <div class="lvl">Tests & Pack End</div>
+
+  <div class="mod"><div class="mh"><span class="mid">T0·T2</span><span class="mt">Test Result Interpretation & Strengths</span>
+    <span class="act"><a class="a view" href="t0t2-sonuc-guclu-yonler.html">View</a><a class="a pdf" href="t0t2-sonuc-guclu-yonler.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and keep the "How to Read Your Result" guide and the Strengths Card we prepared so you read your test result correctly. Remember: your result isn't a report card but a compass that shows which modules to lean into — own your strength, lean into your growth area.</p></div>
+  </div>
+
+  <div class="mod"><div class="mh"><span class="mid">★</span><span class="mt">Leadership Pocket Guide (Master)</span>
+    <span class="act"><a class="a view" href="master-cep-kilavuzu.html">View</a><a class="a pdf" href="master-cep-kilavuzu.pdf">⤓ PDF</a></span></div>
+    <div class="place"><div class="lab"><span class="t">Paste into Rise — participant text</span><button class="copybtn" data-copy>⧉ Copy</button></div>
+    <p class="ptext">You can download and print the Leadership Pocket Guide, where we've gathered the key tool and line of every module into one file, and keep it on your desk; glancing at it now and then as a quick reference reinforces what you've learned.</p></div>
+  </div>
+
+  <footer>Leadership Package · Universal content · Written in direct "you" address (package standard). Tell me if a link breaks and I'll update it.</footer>
+</div>
+
+<div class="toast" id="toast">Copied ✓</div>
+<script>
+(function(){
+  var toast=document.getElementById("toast");
+  function copy(text,btn){
+    var orig=btn.textContent;
+    function done(ok){ btn.textContent=ok?"Copied ✓":"Couldn't copy"; toast.textContent=ok?"Copied ✓":"Couldn't copy"; toast.classList.add("show");
+      setTimeout(function(){btn.textContent=orig;toast.classList.remove("show");},1500); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);}); }
+    else{ try{var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);done(true);}catch(e){done(false);} }
+  }
+  // add a "Copy resources" button above each resource list
+  document.querySelectorAll("ul.res").forEach(function(ul){
+    var head=document.createElement("div");
+    head.style.cssText="display:flex;align-items:center;gap:8px;margin:12px 0 2px";
+    var t=document.createElement("span");
+    t.textContent="Go Deeper — resource links";
+    t.style.cssText="font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)";
+    var btn=document.createElement("button");
+    btn.className="copybtn"; btn.type="button"; btn.textContent="⧉ Copy resources"; btn.style.marginLeft="auto";
+    btn.addEventListener("click",function(){
+      var out="📚 Go deeper — resources:\n";
+      ul.querySelectorAll("li").forEach(function(li){
+        var badge=li.querySelector(".badge"), a=li.querySelector("a");
+        out+="• "+(a?a.textContent.trim():"")+" ("+(badge?badge.textContent.trim():"")+") — "+(a?a.href:"")+"\n";
+      });
+      copy(out.trim(),btn);
+    });
+    head.appendChild(t); head.appendChild(btn);
+    ul.parentNode.insertBefore(head,ul);
+  });
+  // copy the participant invite text
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("[data-copy]"); if(!b) return;
+    var p=b.closest(".mod").querySelector(".ptext"); if(!p) return;
+    copy(p.innerText.trim(),b);
+  });
+})();
+</script>
+</body>
+</html>
